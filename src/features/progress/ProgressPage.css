@@ -1,0 +1,17 @@
+.progress-page {
+  min-width: 0;
+}
+
+.progress-page .module-placeholder-icon {
+  color: #469d7c;
+  background: #e8f6ef;
+}
+
+.progress-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #9294a6;
+  font-size: 11px;
+}

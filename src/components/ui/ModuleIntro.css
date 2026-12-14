@@ -1,0 +1,59 @@
+.page-heading {
+  margin-bottom: 26px;
+}
+
+.page-eyebrow {
+  color: #8275f5;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin: 8px 0 0;
+  color: #20233f;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+
+.page-description {
+  margin: 9px 0 0;
+  color: #9294a6;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.module-placeholder {
+  padding: 35px;
+  border: 1px solid #ecebe6;
+  border-radius: 23px;
+  background: #fff;
+}
+
+.module-placeholder-icon {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  margin-bottom: 18px;
+  border-radius: 17px;
+  color: #8275f5;
+  background: #f0efff;
+}
+
+@media (max-width: 760px) {
+  .module-placeholder {
+    padding: 25px;
+  }
+}
+
+.module-title {
+  font-size: 25px;
+}
+
+.module-description {
+  max-width: 510px;
+}

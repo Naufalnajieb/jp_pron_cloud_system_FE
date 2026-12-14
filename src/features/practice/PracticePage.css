@@ -1,0 +1,17 @@
+.practice-page {
+  min-width: 0;
+}
+
+.practice-page .module-placeholder-icon {
+  color: #df795d;
+  background: #fff0e9;
+}
+
+.practice-engine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #9294a6;
+  font-size: 11px;
+}
