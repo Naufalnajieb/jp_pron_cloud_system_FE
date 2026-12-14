@@ -1,286 +1,223 @@
 .dashboard-page {
+  width: 100%;
   max-width: 1500px;
-  padding: 34px 38px 60px;
-  margin: 0 auto;
 }
 
-.dashboard-page .page-heading {
+.dashboard-heading {
   margin-bottom: 26px;
 }
 
-.dashboard-page .hero-card {
-  position: relative;
-  display: grid;
+.dashboard-heading .page-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.dashboard-heading .page-title {
+  margin-top: 8px;
+  font-size: clamp(28px, 3vw, 35px);
+  line-height: 1.2;
+}
+
+.dashboard-heading .page-description {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Hero */
+
+.dashboard-hero {
   grid-template-columns: 1.25fr 0.75fr;
   min-height: 270px;
   padding: 37px;
   margin-bottom: 24px;
   border-radius: 26px;
-  color: white;
-  background: #383b67;
-  overflow: hidden;
 }
 
-.dashboard-page .hero-copy {
-  position: relative;
-  z-index: 2;
+.dashboard-hero-copy {
   max-width: 520px;
 }
 
-.dashboard-page .hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #e0dcff;
+.dashboard-hero-kicker {
   font-size: 10px;
-  font-weight: 900;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
-.dashboard-page .hero-title {
+.dashboard-hero-copy h2 {
   max-width: 480px;
   margin: 18px 0 12px;
   font-size: clamp(28px, 3.8vw, 43px);
   font-weight: 850;
-  line-height: 1.15;
   letter-spacing: -0.06em;
+  line-height: 1.15;
 }
 
-.dashboard-page .hero-description {
+.dashboard-hero-copy p {
   max-width: 410px;
-  color: #d0d0e4;
   font-size: 13px;
   line-height: 1.8;
 }
 
-.dashboard-page .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+.dashboard-hero-actions {
   gap: 10px;
   margin-top: 25px;
 }
 
-.dashboard-page .btn-primary,
-.dashboard-page .btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+.dashboard-button {
   min-height: 43px;
   padding: 0 17px;
   border-radius: 12px;
   font-size: 12px;
-  font-weight: 900;
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    background 180ms ease;
 }
 
-.dashboard-page .btn-primary {
-  border: 0;
-  color: #20233f;
-  background: #f5d77d;
-}
-
-.dashboard-page .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 16, 35, 0.18);
-}
-
-.dashboard-page .btn-secondary {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #fff;
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.dashboard-page .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.dashboard-page .hero-art {
-  position: relative;
-  display: grid;
-  place-items: center;
+.dashboard-hero-art {
   min-height: 190px;
 }
 
-.dashboard-page .hero-orbit {
-  position: absolute;
+.dashboard-hero-orbit {
   width: 215px;
   height: 215px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
 }
 
-.dashboard-page .hero-orbit::before,
-.dashboard-page .hero-orbit::after {
-  position: absolute;
-  content: "";
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 50%;
-}
-
-.dashboard-page .hero-orbit::before {
-  inset: 20px;
-}
-
-.dashboard-page .hero-orbit::after {
-  inset: 42px;
-}
-
-.dashboard-page .hero-kanji {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
+.dashboard-hero-kanji {
   width: 132px;
   height: 132px;
-  border: 7px solid rgba(255, 255, 255, 0.16);
+  border: 7px solid rgba(255,255,255,0.16);
   border-radius: 38px;
-  color: #252747;
-  background: #f5d77d;
-  box-shadow: 0 20px 50px rgba(15, 16, 35, 0.2);
-  font-family: "Noto Sans JP", sans-serif;
   font-size: 60px;
-  font-weight: 900;
 }
 
-.dashboard-page .stats-grid {
-  display: grid;
+/* Statistics */
+
+.dashboard-stats {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
 
-.dashboard-page .stat-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.dashboard-stat-card {
+  min-height: 100px;
   padding: 20px;
-  border: 1px solid #ecebe6;
+  gap: 14px;
   border-radius: 19px;
-  background: #fff;
 }
 
-.dashboard-page .stat-icon {
-  display: grid;
-  place-items: center;
+.dashboard-stat-icon {
   width: 46px;
   height: 46px;
-  flex: 0 0 46px;
+  flex-basis: 46px;
   border-radius: 15px;
 }
 
-.dashboard-page .stat-label {
-  color: #9294a6;
+.dashboard-stat-copy > span {
   font-size: 11px;
-  font-weight: 700;
 }
 
-.dashboard-page .stat-value {
+.dashboard-stat-copy strong {
   margin-top: 4px;
   font-size: 23px;
-  font-weight: 900;
-  letter-spacing: -0.05em;
 }
 
-.dashboard-page .dashboard-grid {
-  display: grid;
+.dashboard-stat-copy small {
+  font-size: 11px;
+}
+
+/* Main panels */
+
+.dashboard-lower-grid {
   grid-template-columns: 1.25fr 0.75fr;
   gap: 19px;
 }
 
-.dashboard-page .panel {
-  min-width: 0;
+.dashboard-panel {
   padding: 23px;
-  border: 1px solid #ecebe6;
   border-radius: 21px;
-  background: #fff;
 }
 
-.dashboard-page .panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 21px;
+.dashboard-panel-heading {
+  margin-bottom: 18px;
 }
 
-.dashboard-page .panel-title {
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: -0.03em;
+.dashboard-panel-heading h2 {
+  font-size: 17px;
+  letter-spacing: -0.035em;
 }
 
-.dashboard-page .panel-caption {
-  margin-top: 5px;
-  color: #9294a6;
+.dashboard-panel-heading p {
   font-size: 11px;
 }
 
-.dashboard-page .panel-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #8275f5;
-  font-size: 11px;
-  font-weight: 800;
+.dashboard-panel-period {
+  padding: 7px 10px;
+  font-size: 10px;
 }
 
-.dashboard-page .focus-card {
+.dashboard-chart-wrap {
+  height: 230px;
+  margin-top: 0;
+}
+
+.dashboard-focus-card {
   padding: 19px;
   border-radius: 16px;
-  background: #f0efff;
 }
 
-.dashboard-page .focus-label {
-  color: #8275f5;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.dashboard-focus-meta span {
+  font-size: 9px;
+  padding: 6px 9px;
 }
 
-.dashboard-page .focus-japanese {
+.dashboard-focus-japanese {
   margin: 13px 0 8px;
-  color: #292a4c;
-  font-family: "Noto Sans JP", sans-serif;
   font-size: 26px;
-  font-weight: 800;
 }
 
-.dashboard-page .focus-reading {
-  color: #77758e;
+.dashboard-focus-kana {
   font-size: 11px;
 }
 
-.dashboard-page .focus-meaning {
+.dashboard-focus-romaji {
+  font-size: 10px;
+}
+
+.dashboard-focus-card p {
   margin-top: 13px;
-  color: #474764;
   font-size: 12px;
-  font-weight: 700;
+  line-height: 1.7;
+}
+
+.dashboard-panel-link {
+  margin-top: 18px;
+  font-size: 11px;
+}
+
+.dashboard-footnote {
+  margin-top: 22px;
+  font-size: 10px;
+}
+
+/* Error notice tetap terlihat, tidak disembunyikan. */
+
+.dashboard-api-alert {
+  padding: 13px 15px;
+  margin-bottom: 19px;
+  border-radius: 12px;
+  font-size: 11px;
 }
 
 @media (max-width: 1050px) {
-  .dashboard-page {
-    padding-right: 25px;
-    padding-left: 25px;
+  .dashboard-lower-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 760px) {
-  .dashboard-page {
-    padding: 25px 17px 105px;
-  }
-
-  .dashboard-page .hero-card {
+  .dashboard-hero {
     grid-template-columns: 1fr;
     padding: 25px;
   }
 
-  .dashboard-page .hero-art {
+  .dashboard-hero-art {
     position: absolute;
     right: -38px;
     bottom: -42px;
@@ -289,81 +226,29 @@
     pointer-events: none;
   }
 
-  .dashboard-page .hero-title {
+  .dashboard-hero-copy h2 {
     max-width: 380px;
   }
 
-  .dashboard-page .stats-grid,
-  .dashboard-page .dashboard-grid {
+  .dashboard-stats {
     grid-template-columns: 1fr;
   }
 
-  .dashboard-page .stat-card {
+  .dashboard-stat-card {
     padding: 15px;
   }
 
-  .dashboard-page .panel {
+  .dashboard-panel {
     padding: 18px;
   }
 }
 
 @media (max-width: 420px) {
-  .dashboard-page .hero-card {
+  .dashboard-hero {
     padding: 22px;
   }
 
-  .dashboard-page .hero-title {
+  .dashboard-hero-copy h2 {
     font-size: 29px;
   }
-}
-
-.stat-suffix {
-  margin-left: 4px;
-  color: #9294a6;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.stat-trend {
-  margin-left: auto;
-}
-
-.panel-period {
-  padding: 7px 10px;
-  border-radius: 9px;
-  color: #8275f5;
-  background: #f0efff;
-  font-size: 10px;
-  font-weight: 900;
-}
-
-.activity-chart {
-  width: 100%;
-  height: 230px;
-}
-
-.activity-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 5px;
-  color: #9294a6;
-  font-size: 10px;
-}
-
-.focus-card .focus-japanese {
-  font-family: "Noto Sans JP", sans-serif;
-}
-
-.dashboard-page .panel-link {
-  margin-top: 18px;
-}
-
-.dashboard-disclaimer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  color: #9294a6;
-  font-size: 10px;
 }

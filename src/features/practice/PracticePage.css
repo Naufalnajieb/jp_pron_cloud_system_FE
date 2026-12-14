@@ -1,17 +1,754 @@
+/* =====================================================
+   KOTO PRONUNCIATION STUDIO
+   Restore original spacious visual proportions
+   ===================================================== */
+
 .practice-page {
-  min-width: 0;
+  width: 100%;
+  max-width: 1500px;
 }
 
-.practice-page .module-placeholder-icon {
-  color: #df795d;
-  background: #fff0e9;
+/* Hero */
+
+.practice-hero {
+  min-height: 220px;
+  padding: 30px 36px;
+  margin-bottom: 24px;
+  border-radius: 24px;
+  grid-template-columns: minmax(0, 1fr) 205px;
 }
 
-.practice-engine {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  color: #9294a6;
+.practice-hero h2 {
+  margin: 16px 0 10px;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.18;
+}
+
+.practice-hero p {
+  max-width: 410px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.practice-hero-art {
+  min-height: 165px;
+}
+
+.practice-hero-ring {
+  width: 128px;
+  height: 128px;
+}
+
+.practice-hero-kanji {
+  width: 94px;
+  height: 94px;
+  border: 0;
+  border-radius: 29px;
+  font-size: 48px;
+}
+
+/* Two-column workspace */
+
+.practice-layout {
+  grid-template-columns: minmax(0, 1.4fr) minmax(245px, 0.6fr);
+  gap: 19px;
+}
+
+.practice-main-card {
+  padding: 25px;
+  border-radius: 21px;
+}
+
+.practice-card-heading {
+  margin-bottom: 20px;
+}
+
+.practice-card-heading h2 {
+  margin: 10px 0 5px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+
+.practice-card-heading p {
   font-size: 11px;
+  line-height: 1.7;
+}
+
+.practice-step-badge {
+  padding: 7px 10px;
+  font-size: 8px;
+}
+
+/* Exercise selection */
+
+.practice-select-label {
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.practice-select-label > span {
+  font-size: 10px;
+}
+
+.practice-select-wrap select {
+  min-height: 44px;
+  padding-left: 13px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+/* Japanese sentence */
+
+.practice-sentence-card {
+  padding: 22px;
+  border-radius: 17px;
+}
+
+.practice-sentence-meta span {
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 9px;
+}
+
+.practice-japanese {
+  margin-top: 25px;
+  font-size: clamp(25px, 3.3vw, 34px);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.55;
+}
+
+.practice-kana {
+  margin-top: 7px;
+  font-size: 13px;
+  letter-spacing: 0.025em;
+}
+
+.practice-romaji {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.practice-translation {
+  margin-top: 19px;
+  padding-top: 15px;
+}
+
+.practice-translation span {
+  font-size: 8px;
+}
+
+.practice-translation p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Recording area */
+
+.practice-recorder-section {
+  padding-top: 21px;
+  margin-top: 23px;
+}
+
+.practice-recorder-heading h3 {
+  margin: 9px 0 5px;
+  font-size: 17px;
+}
+
+.practice-recorder-heading p {
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.practice-recording-state {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 8px;
+}
+
+/* Microphone controls */
+
+.practice-microphone-settings {
+  padding: 14px;
+  margin-top: 19px;
+  border-radius: 12px;
+}
+
+.practice-microphone-settings select {
+  min-height: 38px;
+  padding: 0 10px;
+  font-size: 10px;
+}
+
+.practice-microphone-settings label > span {
+  font-size: 10px;
+}
+
+.practice-enhancement-toggle {
+  font-size: 9px;
+}
+
+.practice-refresh-devices {
+  width: 38px;
+  height: 38px;
+}
+
+.practice-microphone-status {
+  margin-top: 9px;
+  font-size: 9px;
+}
+
+/* Recording visualization */
+
+.practice-recorder-visual {
+  width: 116px;
+  height: 116px;
+  margin: 25px auto 10px;
+}
+
+.practice-recorder-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 25px;
+}
+
+.practice-waveform {
+  height: 35px;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.practice-waveform span {
+  width: 4px;
+  min-height: 6px;
+}
+
+.practice-recorder-timer {
+  margin-top: 10px;
+  font-size: 27px;
+}
+
+.practice-recorder-timer span {
+  font-size: 11px;
+}
+
+.practice-recorder-hint {
+  margin-top: 10px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Audio preview */
+
+.practice-preview-card {
+  padding: 13px;
+  margin-top: 19px;
+  border-radius: 13px;
+}
+
+.practice-preview-title {
+  font-size: 11px;
+}
+
+.practice-preview-card audio {
+  height: 39px;
+  margin-top: 11px;
+}
+
+.practice-preview-meta {
+  font-size: 9px;
+}
+
+/* Buttons */
+
+.practice-recorder-actions {
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.practice-primary-button,
+.practice-secondary-button,
+.practice-stop-button {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.practice-recording-limits {
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.practice-recording-limits span {
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 8px;
+}
+
+/* Side panels */
+
+.practice-aside {
+  gap: 15px;
+}
+
+.practice-aside-card {
+  padding: 21px;
+  border-radius: 21px;
+}
+
+.practice-aside-icon {
+  width: 43px;
+  height: 43px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+}
+
+.practice-aside-card h3 {
+  margin: 9px 0 14px;
+  font-size: 15px;
+}
+
+.practice-guide-steps {
+  gap: 15px;
+}
+
+.practice-guide-steps > div {
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 11px;
+}
+
+.practice-guide-steps b {
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  font-size: 9px;
+}
+
+.practice-guide-steps p {
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.practice-engine-card p {
+  margin-top: 9px;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.practice-engine-tags {
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.practice-engine-tags span {
+  padding: 6px 8px;
+  font-size: 8px;
+}
+
+/* Loading and errors */
+
+.practice-inline-state {
+  padding: 17px;
+  font-size: 11px;
+}
+
+.practice-inline-error,
+.practice-error-banner {
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.practice-error-banner {
+  margin-top: 15px;
+}
+
+/* Assessment */
+
+.practice-assessment-panel {
+  padding: 25px;
+  margin-top: 20px;
+  border-radius: 21px;
+}
+
+.practice-assessment-heading h2 {
+  margin: 9px 0 5px;
+  font-size: 21px;
+  letter-spacing: -0.045em;
+}
+
+.practice-assessment-heading p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.practice-status-pill {
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 9px;
+}
+
+/* Processing */
+
+.practice-processing-state {
+  gap: 18px;
+  padding: 26px 0 10px;
+}
+
+.practice-processing-state strong {
+  font-size: 15px;
+}
+
+.practice-processing-state p {
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Result */
+
+.practice-result-card {
+  padding-top: 25px;
+}
+
+.practice-result-heading h3 {
+  margin: 9px 0 5px;
+  font-size: 21px;
+  letter-spacing: -0.045em;
+}
+
+.practice-result-heading p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.practice-result-label {
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 9px;
+}
+
+.practice-result-overview {
+  gap: 23px;
+  padding: 24px;
+  margin-top: 21px;
+  border-radius: 17px;
+}
+
+.practice-score-ring {
+  width: 126px;
+  height: 126px;
+  flex-basis: 126px;
+  padding: 9px;
+}
+
+.practice-score-ring > div {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.practice-score-ring strong {
+  font-size: 33px;
+  font-weight: 950;
+  letter-spacing: -0.07em;
+}
+
+.practice-score-ring span {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Score dimensions */
+
+.practice-dimension-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 22px;
+  margin-top: 22px;
+}
+
+.practice-dimension > div:first-child {
+  font-size: 10px;
+}
+
+.practice-dimension strong {
+  font-size: 10px;
+}
+
+.practice-dimension-track {
+  height: 7px;
+  margin-top: 9px;
+}
+
+.practice-dimension p {
+  margin-top: 6px;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* Feedback details */
+
+.practice-feedback-note,
+.practice-result-error {
+  gap: 10px;
+  padding: 13px;
+  margin-top: 15px;
+  border-radius: 11px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.practice-word-feedback {
+  padding-top: 19px;
+  margin-top: 17px;
+}
+
+.practice-subheading {
+  font-size: 13px;
+}
+
+.practice-word-feedback > p {
+  margin: 7px 0 14px;
+  font-size: 9px;
+}
+
+.practice-word-chip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.practice-word-chip strong {
+  font-size: 10px;
+}
+
+.practice-result-disclaimer {
+  padding-top: 15px;
+  margin-top: 17px;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.practice-disclaimer {
+  margin-top: 19px;
+  font-size: 9px;
+}
+
+@media (max-width: 1050px) {
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .practice-hero {
+    min-height: 185px;
+    padding: 24px;
+  }
+
+  .practice-hero h2 {
+    font-size: 29px;
+  }
+
+  .practice-hero-art {
+    position: absolute;
+    right: -35px;
+    bottom: -30px;
+    opacity: 0.23;
+  }
+
+  .practice-main-card,
+  .practice-assessment-panel {
+    padding: 18px;
+  }
+
+  .practice-aside {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-sentence-card {
+    padding: 18px;
+  }
+
+  .practice-japanese {
+    font-size: 27px;
+  }
+
+  .practice-result-overview {
+    gap: 16px;
+    padding: 17px;
+  }
+
+  .practice-score-ring {
+    width: 105px;
+    height: 105px;
+    flex-basis: 105px;
+  }
+
+  .practice-score-ring strong {
+    font-size: 28px;
+  }
+
+  .practice-dimension-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .practice-hero {
+    padding: 20px;
+  }
+
+  .practice-hero h2 {
+    font-size: 26px;
+  }
+
+  .practice-recorder-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .practice-primary-button,
+  .practice-secondary-button,
+  .practice-stop-button {
+    width: 100%;
+  }
+
+  .practice-dimension-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-result-overview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .practice-assessment-heading,
+  .practice-recorder-heading {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-page * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   KOTO PRACTICE — TIGHTER VERTICAL SPACING
+   Bring voice recording closer to sentence
+   ========================================= */
+
+/* Kartu kalimat */
+.practice-sentence-card {
+  min-height: auto;
+  padding: 24px 28px;
+  margin-bottom: 0;
+}
+
+/* Jarak konten bahasa Jepang */
+.practice-japanese {
+  margin-top: 17px;
+  font-size: clamp(27px, 3vw, 35px);
+  line-height: 1.5;
+}
+
+.practice-kana {
+  margin-top: 6px;
+}
+
+.practice-romaji {
+  margin-top: 3px;
+}
+
+/* Meaning lebih ringkas */
+.practice-translation {
+  margin-top: 15px;
+  padding-top: 13px;
+}
+
+/* Voice recording dinaikkan */
+.practice-recorder-section {
+  margin-top: 12px;
+  padding: 19px 24px 22px;
+  border-radius: 18px;
+}
+
+/* Heading lebih dekat dengan kontrol microphone */
+.practice-recorder-heading {
+  margin-bottom: 12px;
+}
+
+.practice-recorder-heading h3 {
+  margin-top: 6px;
+}
+
+/* Input microphone */
+.practice-microphone-settings {
+  margin-top: 10px;
+  padding: 11px 13px;
+}
+
+/* Microphone tidak terlalu jauh dari pilihan input */
+.practice-recorder-visual {
+  width: 112px;
+  height: 112px;
+  margin: 17px auto 5px;
+}
+
+.practice-recorder-icon {
+  width: 76px;
+  height: 76px;
+}
+
+.practice-waveform {
+  margin-top: 8px;
+  height: 33px;
+}
+
+.practice-recorder-timer {
+  margin-top: 6px;
+}
+
+.practice-recorder-hint {
+  margin-top: 5px;
+}
+
+.practice-recorder-actions {
+  margin-top: 14px;
+}
+
+.practice-recording-limits {
+  margin-top: 13px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .practice-sentence-card {
+    padding: 19px;
+  }
+
+  .practice-recorder-section {
+    margin-top: 10px;
+    padding: 17px;
+  }
+
+  .practice-recorder-visual {
+    margin-top: 16px;
+  }
 }
