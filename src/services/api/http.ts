@@ -2,7 +2,7 @@ import axios from "axios";
 
 let accessToken: string | null = null;
 
-// Token disimpan di memori, bukan localStorage.
+// Token autentikasi disimpan di memori aplikasi, bukan di localStorage.
 export function setAccessToken(token: string | null) {
   accessToken = token;
 }
@@ -11,8 +11,7 @@ export function getAccessToken() {
   return accessToken;
 }
 
-// Hanya untuk backend lokal dengan AUTH_ENABLED=false.
-// Hapus nilainya pada environment production.
+// ID ini hanya dipakai pada development ketika AUTH_ENABLED=false.
 export const DEV_USER_ID =
   import.meta.env.VITE_DEV_USER_ID?.trim() || "";
 

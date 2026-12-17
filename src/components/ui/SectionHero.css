@@ -1,0 +1,168 @@
+.section-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  min-height: 300px;
+  padding: 37px 40px;
+  margin-bottom: 25px;
+  border-radius: 26px;
+  color: #fff;
+  background: #383b67;
+  overflow: hidden;
+}
+
+.section-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+}
+
+.section-hero-eyebrow {
+  color: #d8d5f7;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.section-hero-title {
+  margin: 18px 0 12px;
+  font-size: clamp(30px, 3.5vw, 43px);
+  font-weight: 850;
+  line-height: 1.17;
+  letter-spacing: -0.06em;
+}
+
+.section-hero-description {
+  max-width: 420px;
+  margin: 0;
+  color: #d0d0e4;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.section-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.section-hero-visual {
+  position: relative;
+  display: grid;
+  min-height: 205px;
+  place-items: center;
+}
+
+.section-hero-symbol {
+  display: grid;
+  width: 132px;
+  height: 132px;
+  place-items: center;
+  border: 7px solid rgba(255, 255, 255, 0.16);
+  border-radius: 38px;
+  color: #252747;
+  background: #f5d77d;
+  box-shadow: 0 20px 50px rgba(15, 16, 35, 0.2);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 60px;
+  font-weight: 900;
+}
+
+@media (max-width: 760px) {
+  .section-hero {
+    grid-template-columns: 1fr;
+    min-height: 260px;
+    padding: 25px;
+  }
+
+  .section-hero-visual {
+    position: absolute;
+    right: -35px;
+    bottom: -40px;
+    width: 170px;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .section-hero-title {
+    font-size: 31px;
+  }
+}
+
+/* Decorative orbit untuk mempertahankan karakter visual KOTO. */
+.section-hero-visual::before,
+.section-hero-visual::after {
+  position: absolute;
+  content: "";
+  width: 215px;
+  height: 215px;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 50%;
+}
+
+.section-hero-visual::after {
+  width: 172px;
+  height: 172px;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Tile karakter Jepang menjadi elemen visual utama hero. */
+.section-hero-symbol {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 132px;
+  height: 132px;
+  place-items: center;
+  border: 7px solid rgba(255, 255, 255, 0.16);
+  border-radius: 38px;
+  color: #252747;
+  background: #f5d77d;
+  box-shadow: 0 20px 50px rgba(15, 16, 35, 0.2);
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 60px;
+  font-weight: 900;
+}
+
+/* Tombol menggunakan satu sistem visual di semua halaman. */
+.section-hero-button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 850;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.section-hero-button:hover {
+  transform: translateY(-2px);
+}
+
+.section-hero-button.primary {
+  color: #252747;
+  background: #f5d77d;
+}
+
+.section-hero-button.primary:hover {
+  box-shadow: 0 8px 20px rgba(15, 16, 35, 0.2);
+}
+
+.section-hero-button.secondary {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.section-hero-button.secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}

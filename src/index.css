@@ -16,14 +16,25 @@
 
 :root {
   font-family: "Manrope", "Noto Sans JP", sans-serif;
-  color: #20233f;
-  background: #f7f6f1;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
+
+  --koto-page-bg: #f7f6f1;
+  --koto-surface: #ffffff;
+  --koto-surface-soft: #f0efff;
+  --koto-text: #20233f;
+  --koto-text-soft: #555873;
+  --koto-muted: #9294a6;
+  --koto-border: #eae9e3;
+  --koto-violet: #8275f5;
+  --koto-coral: #ff8065;
+  --koto-mint: #a8dcc5;
+  --koto-sunshine: #f5d77d;
+  --koto-chart-grid: #efedf5;
 }
 
 * {
@@ -39,6 +50,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  color: var(--koto-text);
+  background: var(--koto-page-bg);
 }
 
 button,
@@ -65,6 +78,28 @@ a {
 ::selection {
   color: #fff;
   background: #8275f5;
+}
+
+.app-shell {
+  min-height: 100vh;
+  color: var(--koto-text);
+  background: var(--koto-page-bg);
+}
+
+.app-shell[data-theme="dark"] {
+  color-scheme: dark;
+  --koto-page-bg: #17192b;
+  --koto-surface: #22253c;
+  --koto-surface-soft: #2b2d4a;
+  --koto-text: #f0efff;
+  --koto-text-soft: #d0cee5;
+  --koto-muted: #a5a6bd;
+  --koto-border: #383b58;
+  --koto-violet: #a49aff;
+  --koto-coral: #ff9a81;
+  --koto-mint: #a8dcc5;
+  --koto-sunshine: #f5d77d;
+  --koto-chart-grid: #383b58;
 }
 
 @media (prefers-reduced-motion: reduce) {

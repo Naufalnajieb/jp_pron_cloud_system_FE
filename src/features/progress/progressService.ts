@@ -17,6 +17,7 @@ interface APIErrorResponse {
   };
 }
 
+// Menggunakan subject Cognito saat login atau ID tetap khusus development.
 function getProgressUserPath(): string {
   if (getAccessToken()) {
     return "me";
@@ -31,6 +32,7 @@ function getProgressUserPath(): string {
   );
 }
 
+// Mengambil ringkasan sesi dan skor pengguna dari Progress Service.
 export async function getProgressSummary(
   signal?: AbortSignal,
 ): Promise<ProgressSummary> {
@@ -44,6 +46,7 @@ export async function getProgressSummary(
   return response.data;
 }
 
+// Mengambil riwayat assessment yang telah selesai.
 export async function getProgressHistory(
   limit = 20,
   offset = 0,
@@ -62,6 +65,7 @@ export async function getProgressHistory(
   return response.data;
 }
 
+// Menyediakan pesan error yang aman untuk ditampilkan pada halaman.
 export function getProgressErrorMessage(
   error: unknown,
 ): string {

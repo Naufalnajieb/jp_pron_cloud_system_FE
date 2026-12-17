@@ -3,24 +3,40 @@ import {
   BookOpen,
   ChartNoAxesCombined,
   House,
-  Sparkles,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { NavLink } from "react-router";
+
 import "./Sidebar.css";
+
+type ThemeMode = "light" | "dark";
+
+interface SidebarProps {
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+}
 
 const navigation = [
   { to: "/", label: "Beranda", icon: House, end: true },
   { to: "/materi", label: "Materi belajar", icon: BookOpen },
-  { to: "/latihan", label: "Latihan", icon: AudioLines },
-  { to: "/progres", label: "Progres", icon: ChartNoAxesCombined },
+  { to: "/latihan", label: "Speaking", icon: AudioLines },
+  { to: "/progres", label: "Progress", icon: ChartNoAxesCombined },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({
+  theme,
+  onToggleTheme,
+}: SidebarProps) {
+  const isDark = theme === "dark";
+  const ThemeIcon = isDark ? Sun : Moon;
+
   return (
     <>
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-mark">こ</div>
+          <div className="brand-mark" aria-hidden="true">こ</div>
+
           <div>
             <div className="brand-name">KOTO</div>
             <div className="brand-caption">
@@ -31,7 +47,7 @@ export default function Sidebar() {
 
         <p className="nav-label">Workspace</p>
 
-        <nav aria-label="Navigasi utama">
+        <nav className="sidebar-navigation" aria-label="Navigasi utama">
           {navigation.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -48,22 +64,22 @@ export default function Sidebar() {
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-note">
-            <Sparkles size={18} color="#f5d77d" />
+          <button
+            className="sidebar-theme-toggle"
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+            aria-pressed={isDark}
+          >
+            <ThemeIcon size={17} />
+            <span>{isDark ? "Mode terang" : "Mode gelap"}</span>
 
-            <div className="sidebar-note-title">
-              Little steps, big progress.
-            </div>
+            <span className={`theme-switch ${isDark ? "is-on" : ""}`}>
+              <span />
+            </span>
+          </button>
 
-            <p className="sidebar-note-description">
-              Konsistensi kecil setiap hari akan membentuk kemampuan
-              bahasa Jepang yang lebih baik.
-            </p>
-          </div>
-
-          <p className="sidebar-footer">
-            KOTO STUDY SPACE · 2026
-          </p>
+          <p className="sidebar-footer">KOTO STUDY SPACE</p>
         </div>
       </aside>
 

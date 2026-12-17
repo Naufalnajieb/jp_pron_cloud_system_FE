@@ -15,6 +15,7 @@ interface APIErrorResponse {
   };
 }
 
+// Mengambil materi dengan filter level/topik dan pagination dari Learning Service.
 export async function getExercises(
   query: ExerciseQuery,
   signal?: AbortSignal,
@@ -35,6 +36,7 @@ export async function getExercises(
   return response.data;
 }
 
+// Meminta satu kalimat acak untuk rekomendasi latihan.
 export async function getRandomExercise(
   signal?: AbortSignal,
   level?: string,
@@ -54,6 +56,7 @@ export async function getRandomExercise(
   return response.data.data;
 }
 
+// Mengambil detail materi berdasarkan ID yang dipilih pengguna.
 export async function getExerciseByID(
   id: string,
   signal?: AbortSignal,
@@ -66,6 +69,7 @@ export async function getExerciseByID(
   return response.data.data;
 }
 
+// Mengubah error HTTP menjadi pesan yang dapat dipahami pengguna.
 export function getExerciseErrorMessage(
   error: unknown,
 ): string {
