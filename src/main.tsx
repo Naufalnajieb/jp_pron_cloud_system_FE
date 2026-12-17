@@ -9,6 +9,9 @@ import { Toaster } from "sonner";
 
 import App from "./app/App";
 
+import "./config/cognito";
+import { AuthProvider } from "./features/auth/AuthProvider";
+
 import "@fontsource-variable/manrope";
 import "@fontsource/noto-sans-jp/400.css";
 import "@fontsource/noto-sans-jp/500.css";
@@ -30,13 +33,15 @@ ReactDOM.createRoot(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <App />
-        <Toaster
-          position="top-right"
-          richColors
-          closeButton
-          duration={3500}
-        />
+        <AuthProvider>
+          <App />
+          <Toaster
+            position="top-right"
+            richColors
+            closeButton
+            duration={3500}
+          />
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </React.StrictMode>,

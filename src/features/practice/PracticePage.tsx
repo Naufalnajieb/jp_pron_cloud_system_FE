@@ -122,7 +122,7 @@ export default function PracticePage() {
   const recordingStartedAtRef = useRef(0);
   const completedSessionRef = useRef<string | null>(null);
 
-  // Memuat daftar materi untuk pilihan kalimat di sesi speaking.
+  // Memuat daftar materi untuk pilihan kalimat di sesi Practice.
   const exercisesQuery = useQuery({
     queryKey: ["learning", "practice-options", level],
     queryFn: ({ signal }) =>
@@ -503,7 +503,7 @@ export default function PracticePage() {
 
       <section className="practice-workspace">
         <div className="practice-workspace-heading">
-          <h2>Speaking session</h2>
+          <h2>Practice session</h2>
 
           <button
             className="practice-random-button"

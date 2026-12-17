@@ -449,7 +449,7 @@ export default function ProgressPage() {
               <strong>Belum ada skor untuk ditampilkan.</strong>
 
               <p>
-                Selesaikan satu sesi speaking. Hasilnya akan muncul
+                Selesaikan satu sesi Practice. Hasilnya akan muncul
                 sebagai titik pertama pada grafik ini.
               </p>
             </div>

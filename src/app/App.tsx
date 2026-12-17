@@ -1,6 +1,15 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router";
 
+import LoginPage from "../features/auth/LoginPage";
+import RegisterPage from "../features/auth/RegisterPage";
+import VerifyEmailPage from "../features/auth/VerifyEmailPage";
+import ForgotPasswordPage from "../features/auth/ForgotPasswordPage";
+
+import RequireAuth, {
+  GuestOnly,
+} from "../features/auth/RequireAuth";
+
 import AppShell from "./AppShell";
 import PageLoader from "../components/ui/PageLoader";
 
@@ -42,19 +51,32 @@ export default function App() {
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route element={<AppShell />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="/materi" element={<ExercisesPage />} />
-          <Route path="/latihan" element={<PracticePage />} />
-          <Route path="/progres" element={<ProgressPage />} />
-
-          <Route
-            path="/login"
-            element={<Navigate to="/" replace />}
-          />
-
-          <Route path="*" element={<NotFoundPage />} />
+        {/* Halaman autentikasi hanya untuk pengguna yang belum login. */}
+        <Route element={<GuestOnly />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         </Route>
+
+        {/* Halaman aplikasi hanya bisa dibuka setelah autentikasi. */}
+        <Route element={<RequireAuth />}>
+          <Route element={<AppShell />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="materi" element={<ExercisesPage />} />
+            <Route path="practice" element={<PracticePage />} />
+
+            {/* Redirect URL lama agar bookmark latihan tetap berfungsi. */}
+            <Route
+              path="latihan"
+              element={<Navigate to="/practice" replace />}
+            />
+
+            <Route path="progress" element={<ProgressPage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
   );

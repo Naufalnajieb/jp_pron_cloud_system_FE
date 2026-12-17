@@ -14,8 +14,6 @@ import { Link } from "react-router";
 import { motion } from "motion/react";
 
 import {
-  ArrowRight,
-  ArrowUpRight,
   BookOpenText,
   ChevronDown,
   LoaderCircle,
@@ -131,11 +129,10 @@ function ExerciseCard({
 
         <Link
           className="exercise-practice-link"
-          to={`/latihan?exerciseId=${encodeURIComponent(exercise.id)}`}
+          to={`/practice?exerciseId=${encodeURIComponent(exercise.id)}`}
           aria-label={`Latih kalimat ${exercise.sentence_ja}`}
         >
           Latih kalimat
-          <ArrowUpRight size={15} />
         </Link>
       </div>
     </motion.article>

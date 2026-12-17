@@ -197,7 +197,7 @@ export default function DashboardPage() {
         description="Asah pelafalanmu, pelajari kalimat baru, dan temukan progres kecil yang membuatmu semakin percaya diri."
         actions={
           <>
-            <Link to="/latihan" className="section-hero-button primary">
+            <Link to="/practice" className="section-hero-button primary">
               Mulai latihan
               <ArrowRight size={16} />
             </Link>
@@ -377,11 +377,11 @@ export default function DashboardPage() {
                 <strong>Belum ada skor latihan.</strong>
 
                 <span>
-                  Selesaikan satu sesi speaking untuk mulai melihat
+                  Selesaikan satu sesi Practice untuk mulai melihat
                   perkembanganmu di sini.
                 </span>
 
-                <Link to="/latihan">
+                <Link to="/practice">
                   Mulai latihan
                   <ArrowRight size={14} />
                 </Link>

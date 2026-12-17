@@ -20,8 +20,8 @@ interface SidebarProps {
 const navigation = [
   { to: "/", label: "Beranda", icon: House, end: true },
   { to: "/materi", label: "Materi belajar", icon: BookOpen },
-  { to: "/latihan", label: "Speaking", icon: AudioLines },
-  { to: "/progres", label: "Progress", icon: ChartNoAxesCombined },
+  { to: "/practice", label: "Practice", icon: AudioLines },
+  { to: "/progress", label: "Progress", icon: ChartNoAxesCombined },
 ];
 
 export default function Sidebar({
