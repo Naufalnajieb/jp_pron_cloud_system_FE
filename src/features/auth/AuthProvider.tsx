@@ -6,19 +6,21 @@ import {
   useMemo,
   useState,
 } from "react";
-
 import type { PropsWithChildren } from "react";
-
-import {
-  fetchUserAttributes,
-  getCurrentUser,
-} from "aws-amplify/auth";
 
 import { isCognitoConfigured } from "../../config/cognito";
 import { setAccessToken } from "../../services/api/http";
 
-import { getFreshAccessToken, logoutFromCognito } from "./authService";
-import { getMyProfile, updateMyProfile } from "./userProfileService";
+import {
+  getCurrentCognitoIdentity,
+  getFreshAccessToken,
+  logoutFromCognito,
+} from "./authService";
+
+import {
+  getMyProfile,
+  updateMyProfile,
+} from "./userProfileService";
 
 import type { AuthUser } from "./auth.types";
 
@@ -36,85 +38,97 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Memulihkan sesi Cognito ketika aplikasi pertama kali dibuka.
-  const refreshSession = useCallback(async (): Promise<boolean> => {
-    if (!isCognitoConfigured) {
-      setAccessToken(null);
-      setUser(null);
-      setIsLoading(false);
-      return false;
-    }
-
-    try {
-      const accessToken = await getFreshAccessToken();
-
-      if (!accessToken) {
+  const refreshSession = useCallback(
+    async (): Promise<boolean> => {
+      if (!isCognitoConfigured) {
         setAccessToken(null);
         setUser(null);
+        setIsLoading(false);
         return false;
       }
 
-      const [cognitoUser, attributes] = await Promise.all([
-        getCurrentUser(),
-        fetchUserAttributes(),
-      ]);
-
-      setAccessToken(accessToken);
-
-      const cognitoName =
-        attributes.name ??
-        attributes.given_name ??
-        attributes.email?.split("@")[0] ??
-        "Learner";
-
-      let displayName = cognitoName;
-
-      // Sinkronisasi profil tidak membatalkan login jika service belum aktif.
       try {
-        const profile = await getMyProfile();
+        const accessToken = await getFreshAccessToken();
 
-        const defaultNames = new Set([
-          cognitoUser.username,
-          attributes.email?.split("@")[0] ?? "Learner",
-        ]);
-
-        // Nama Cognito mengisi profil baru/default, bukan menimpa pilihan pengguna.
-        if (defaultNames.has(profile.display_name) && attributes.name) {
-          const updatedProfile = await updateMyProfile({
-            display_name: cognitoName,
-            jlpt_level: profile.jlpt_level,
-            daily_goal_minutes: profile.daily_goal_minutes,
-          });
-
-          displayName = updatedProfile.display_name;
-        } else {
-          displayName = profile.display_name || cognitoName;
+        if (!accessToken) {
+          setAccessToken(null);
+          setUser(null);
+          return false;
         }
-      } catch {
-        // Backend profile boleh belum aktif saat frontend diuji secara terpisah.
+
+        const identity = await getCurrentCognitoIdentity();
+
+        setAccessToken(accessToken);
+
+        const emailPrefix =
+          identity.email.split("@")[0] || "Learner";
+
+        const cognitoName =
+          identity.name ||
+          identity.givenName ||
+          emailPrefix;
+
+        let displayName = cognitoName;
+
+        // Sinkronisasi profil pengguna dengan backend.
+        // Kegagalan service profil tidak membatalkan login.
+        try {
+          const profile = await getMyProfile();
+
+          const defaultNames = new Set([
+            identity.username,
+            emailPrefix,
+            "Learner",
+          ]);
+
+          if (
+            defaultNames.has(profile.display_name) &&
+            cognitoName
+          ) {
+            const updatedProfile = await updateMyProfile({
+              display_name: cognitoName,
+              jlpt_level: profile.jlpt_level,
+              daily_goal_minutes: profile.daily_goal_minutes,
+            });
+
+            displayName = updatedProfile.display_name;
+          } else {
+            displayName =
+              profile.display_name || cognitoName;
+          }
+        } catch (profileError) {
+          console.warn(
+            "User Profile Service belum dapat diakses:",
+            profileError,
+          );
+        }
+
+        setUser({
+          sub: identity.userId,
+          email: identity.email,
+          name: displayName,
+        });
+
+        return true;
+      } catch (error) {
+        console.error("Gagal memulihkan sesi Cognito:", error);
+
+        setAccessToken(null);
+        setUser(null);
+
+        return false;
+      } finally {
+        setIsLoading(false);
       }
-
-      setUser({
-        sub: cognitoUser.userId,
-        email: attributes.email ?? "",
-        name: displayName,
-      });
-
-      return true;
-    } catch {
-      setAccessToken(null);
-      setUser(null);
-      return false;
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [],
+  );
 
   useEffect(() => {
     void refreshSession();
   }, [refreshSession]);
 
-  const logout = useCallback(async () => {
+  const logout = useCallback(async (): Promise<void> => {
     try {
       await logoutFromCognito();
     } finally {
@@ -131,7 +145,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
       refreshSession,
       logout,
     }),
-    [user, isLoading, refreshSession, logout],
+    [
+      user,
+      isLoading,
+      refreshSession,
+      logout,
+    ],
   );
 
   return (
@@ -145,7 +164,9 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error("useAuth harus digunakan di dalam AuthProvider.");
+    throw new Error(
+      "useAuth harus digunakan di dalam AuthProvider.",
+    );
   }
 
   return context;

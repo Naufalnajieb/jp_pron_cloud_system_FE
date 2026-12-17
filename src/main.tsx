@@ -9,7 +9,6 @@ import { Toaster } from "sonner";
 
 import App from "./app/App";
 
-import "./config/cognito";
 import { AuthProvider } from "./features/auth/AuthProvider";
 
 import "@fontsource-variable/manrope";

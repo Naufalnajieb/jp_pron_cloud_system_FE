@@ -1,26 +1,49 @@
 import {
-  confirmResetPassword,
-  confirmSignUp,
-  fetchAuthSession,
-  resetPassword,
-  resendSignUpCode,
-  signIn,
-  signOut,
-  signUp,
-} from "aws-amplify/auth";
+  configureCognito,
+  isCognitoConfigured,
+} from "../../config/cognito";
 
-import { isCognitoConfigured } from "../../config/cognito";
 import type { SignUpResult } from "./auth.types";
 
-function ensureCognitoConfigured() {
+// Type-only import agar AWS Amplify tidak masuk ke initial bundle.
+type CognitoAuthModule = typeof import("aws-amplify/auth");
+
+export interface CognitoIdentity {
+  userId: string;
+  username: string;
+  email: string;
+  name: string;
+  givenName: string;
+}
+
+let authModulePromise: Promise<CognitoAuthModule> | null = null;
+
+function ensureCognitoConfigured(): void {
   if (!isCognitoConfigured) {
     throw new Error(
-      "Konfigurasi Amazon Cognito belum tersedia. Periksa file .env.local.",
+      "Konfigurasi Amazon Cognito belum tersedia. Periksa file .env.",
     );
   }
 }
 
-// Mengubah error Cognito menjadi pesan yang mudah dipahami pengguna.
+async function loadCognitoAuth(): Promise<CognitoAuthModule> {
+  ensureCognitoConfigured();
+
+  await configureCognito();
+
+  if (!authModulePromise) {
+    authModulePromise = import("aws-amplify/auth").catch(
+      (error: unknown) => {
+        authModulePromise = null;
+        throw error;
+      },
+    );
+  }
+
+  return authModulePromise;
+}
+
+// Mengubah error Cognito menjadi pesan yang mudah dipahami.
 function handleAuthError(error: unknown): Error {
   const authError = error as {
     name?: string;
@@ -30,20 +53,28 @@ function handleAuthError(error: unknown): Error {
   const messages: Record<string, string> = {
     UsernameExistsException:
       "Email ini sudah terdaftar. Silakan masuk.",
+
     InvalidPasswordException:
       "Password belum memenuhi persyaratan keamanan.",
+
     InvalidParameterException:
       "Data yang dimasukkan belum valid.",
+
     CodeMismatchException:
       "Kode verifikasi tidak sesuai.",
+
     ExpiredCodeException:
       "Kode verifikasi sudah kedaluwarsa. Minta kode baru.",
+
     UserNotConfirmedException:
       "Email belum diverifikasi. Silakan masukkan kode verifikasi.",
+
     NotAuthorizedException:
       "Email atau password tidak benar.",
+
     LimitExceededException:
       "Terlalu banyak percobaan. Silakan coba kembali nanti.",
+
     TooManyRequestsException:
       "Permintaan terlalu banyak. Silakan tunggu sebentar.",
   };
@@ -55,17 +86,18 @@ function handleAuthError(error: unknown): Error {
   );
 }
 
+// REGISTER
 export async function registerWithEmail(
   name: string,
   email: string,
   password: string,
 ): Promise<SignUpResult> {
-  ensureCognitoConfigured();
-
   try {
+    const auth = await loadCognitoAuth();
+
     const normalizedEmail = email.trim().toLowerCase();
 
-    const result = await signUp({
+    const result = await auth.signUp({
       username: normalizedEmail,
       password,
       options: {
@@ -76,47 +108,56 @@ export async function registerWithEmail(
       },
     });
 
+    // TypeScript dapat mengenali tipe nextStep di dalam kondisi ini.
+    if (result.nextStep.signUpStep === "CONFIRM_SIGN_UP") {
+      return {
+        email: normalizedEmail,
+        confirmationRequired: true,
+        deliveryDestination:
+          result.nextStep.codeDeliveryDetails?.destination,
+      };
+    }
+
     return {
       email: normalizedEmail,
-      confirmationRequired:
-        result.nextStep.signUpStep === "CONFIRM_SIGN_UP",
-      deliveryDestination:
-        result.nextStep.signUpStep === "CONFIRM_SIGN_UP"
-          ? result.nextStep.codeDeliveryDetails?.destination
-          : undefined,
+      confirmationRequired: false,
     };
   } catch (error) {
     throw handleAuthError(error);
   }
 }
 
+// VERIFY EMAIL
 export async function confirmRegistration(
   email: string,
   confirmationCode: string,
 ): Promise<void> {
-  ensureCognitoConfigured();
-
   try {
-    const result = await confirmSignUp({
+    const auth = await loadCognitoAuth();
+
+    const result = await auth.confirmSignUp({
       username: email.trim().toLowerCase(),
       confirmationCode: confirmationCode.trim(),
     });
 
     if (result.nextStep.signUpStep !== "DONE") {
-      throw new Error("Proses verifikasi belum selesai.");
+      throw new Error(
+        "Proses verifikasi belum selesai.",
+      );
     }
   } catch (error) {
     throw handleAuthError(error);
   }
 }
 
+// RESEND VERIFICATION CODE
 export async function resendRegistrationCode(
   email: string,
 ): Promise<void> {
-  ensureCognitoConfigured();
-
   try {
-    await resendSignUpCode({
+    const auth = await loadCognitoAuth();
+
+    await auth.resendSignUpCode({
       username: email.trim().toLowerCase(),
     });
   } catch (error) {
@@ -124,19 +165,22 @@ export async function resendRegistrationCode(
   }
 }
 
+// LOGIN
 export async function loginWithEmail(
   email: string,
   password: string,
 ): Promise<void> {
-  ensureCognitoConfigured();
-
   try {
-    const result = await signIn({
+    const auth = await loadCognitoAuth();
+
+    const result = await auth.signIn({
       username: email.trim().toLowerCase(),
       password,
     });
 
-    if (result.nextStep.signInStep === "CONFIRM_SIGN_UP") {
+    if (
+      result.nextStep.signInStep === "CONFIRM_SIGN_UP"
+    ) {
       throw new Error(
         "Email belum diverifikasi. Silakan selesaikan verifikasi terlebih dahulu.",
       );
@@ -152,13 +196,14 @@ export async function loginWithEmail(
   }
 }
 
+// FORGOT PASSWORD
 export async function requestPasswordReset(
   email: string,
 ): Promise<void> {
-  ensureCognitoConfigured();
-
   try {
-    await resetPassword({
+    const auth = await loadCognitoAuth();
+
+    await auth.resetPassword({
       username: email.trim().toLowerCase(),
     });
   } catch (error) {
@@ -166,15 +211,16 @@ export async function requestPasswordReset(
   }
 }
 
+// RESET PASSWORD
 export async function completePasswordReset(
   email: string,
   confirmationCode: string,
   newPassword: string,
 ): Promise<void> {
-  ensureCognitoConfigured();
-
   try {
-    await confirmResetPassword({
+    const auth = await loadCognitoAuth();
+
+    await auth.confirmResetPassword({
       username: email.trim().toLowerCase(),
       confirmationCode: confirmationCode.trim(),
       newPassword,
@@ -184,16 +230,36 @@ export async function completePasswordReset(
   }
 }
 
-// fetchAuthSession memungkinkan Amplify memperbarui token yang kedaluwarsa.
+// REFRESH ACCESS TOKEN
 export async function getFreshAccessToken(): Promise<string | null> {
-  ensureCognitoConfigured();
+  const auth = await loadCognitoAuth();
 
-  const session = await fetchAuthSession();
+  const session = await auth.fetchAuthSession();
 
   return session.tokens?.accessToken?.toString() ?? null;
 }
 
+// GET CURRENT USER IDENTITY
+export async function getCurrentCognitoIdentity(): Promise<CognitoIdentity> {
+  const auth = await loadCognitoAuth();
+
+  const [user, attributes] = await Promise.all([
+    auth.getCurrentUser(),
+    auth.fetchUserAttributes(),
+  ]);
+
+  return {
+    userId: user.userId,
+    username: user.username,
+    email: attributes.email ?? "",
+    name: attributes.name ?? "",
+    givenName: attributes.given_name ?? "",
+  };
+}
+
+// LOGOUT
 export async function logoutFromCognito(): Promise<void> {
-  ensureCognitoConfigured();
-  await signOut();
+  const auth = await loadCognitoAuth();
+
+  await auth.signOut();
 }

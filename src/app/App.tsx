@@ -1,30 +1,28 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router";
 
-import LoginPage from "../features/auth/LoginPage";
-import RegisterPage from "../features/auth/RegisterPage";
-import VerifyEmailPage from "../features/auth/VerifyEmailPage";
-import ForgotPasswordPage from "../features/auth/ForgotPasswordPage";
-
 import RequireAuth, {
   GuestOnly,
 } from "../features/auth/RequireAuth";
-
 import AppShell from "./AppShell";
 import PageLoader from "../components/ui/PageLoader";
 
+// Semua halaman dimuat saat rute dibuka, termasuk halaman autentikasi.
+const LoginPage = lazy(() => import("../features/auth/LoginPage"));
+const RegisterPage = lazy(() => import("../features/auth/RegisterPage"));
+const VerifyEmailPage = lazy(() => import("../features/auth/VerifyEmailPage"));
+const ForgotPasswordPage = lazy(
+  () => import("../features/auth/ForgotPasswordPage"),
+);
 const DashboardPage = lazy(
   () => import("../features/dashboard/DashboardPage"),
 );
-
 const ExercisesPage = lazy(
   () => import("../features/exercises/ExercisesPage"),
 );
-
 const PracticePage = lazy(
   () => import("../features/practice/PracticePage"),
 );
-
 const ProgressPage = lazy(
   () => import("../features/progress/ProgressPage"),
 );
@@ -34,11 +32,7 @@ function NotFoundPage() {
     <div className="content-area">
       <div className="module-placeholder">
         <p className="page-eyebrow">404 — NOT FOUND</p>
-
-        <h1 className="page-title">
-          Halaman tidak ditemukan.
-        </h1>
-
+        <h1 className="page-title">Halaman tidak ditemukan.</h1>
         <p className="page-description">
           Sepertinya halaman yang kamu cari tidak tersedia.
         </p>
@@ -66,7 +60,7 @@ export default function App() {
             <Route path="materi" element={<ExercisesPage />} />
             <Route path="practice" element={<PracticePage />} />
 
-            {/* Redirect URL lama agar bookmark latihan tetap berfungsi. */}
+            {/* URL lama tetap diarahkan ke halaman Practice. */}
             <Route
               path="latihan"
               element={<Navigate to="/practice" replace />}
