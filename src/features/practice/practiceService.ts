@@ -1,55 +1,35 @@
 import axios from "axios";
 
-import { api, DEV_USER_ID, getAccessToken } from "../../services/api/http";
+import {
+  api,
+  DEV_USER_ID,
+  getAccessToken,
+} from "../../services/api/http";
 
 import type {
-  ExerciseDetailResponse,
-  ExerciseListResponse,
   PracticeSession,
   SpeechAssessment,
 } from "./practice.types";
 
-import type { Exercise } from "../exercises/exercise.types";
-
-// Mengambil daftar pilihan materi untuk Practice Studio.
-export async function getPracticeExercises(): Promise<Exercise[]> {
-  const response = await api.learning.get<ExerciseListResponse>(
-    "/api/v1/exercises",
-    {
-      params: {
-        page: 1,
-        page_size: 50,
-      },
-    },
-  );
-
-  return response.data.data ?? [];
+interface APIErrorResponse {
+  error?: string | { message?: string };
 }
 
-// Mengambil detail materi berdasarkan ID.
-export async function getPracticeExercise(
-  exerciseID: string,
-): Promise<Exercise> {
-  const response = await api.learning.get<ExerciseDetailResponse>(
-    `/api/v1/exercises/${encodeURIComponent(exerciseID)}`,
-  );
-
-  return response.data.data;
-}
-
-// Membuat sesi latihan baru.
+// Membuat sesi dan menyertakan ID development ketika Cognito belum aktif.
 export async function createPracticeSession(
   exerciseID: string,
 ): Promise<PracticeSession> {
-  const body: {
-    exercise_id: string;
-    user_id?: string;
-  } = {
+  const body: { exercise_id: string; user_id?: string } = {
     exercise_id: exerciseID,
   };
 
-  // Backend development memakai identitas lokal ketika Cognito belum aktif.
-  if (!getAccessToken() && DEV_USER_ID) {
+  if (!getAccessToken()) {
+    if (!DEV_USER_ID) {
+      throw new Error(
+        "VITE_DEV_USER_ID perlu diisi sebelum mencoba speaking tanpa login.",
+      );
+    }
+
     body.user_id = DEV_USER_ID;
   }
 
@@ -61,7 +41,7 @@ export async function createPracticeSession(
   return response.data;
 }
 
-// Mengirim rekaman audio untuk dinilai.
+// Mengirim WAV hasil perekaman ke Speech Assessment Service.
 export async function uploadAssessment(
   sessionID: string,
   exerciseID: string,
@@ -73,7 +53,6 @@ export async function uploadAssessment(
   formData.append("exercise_id", exerciseID);
   formData.append("audio", audioFile, audioFile.name);
 
-  // Field ini diabaikan oleh backend ketika Cognito aktif.
   if (!getAccessToken() && DEV_USER_ID) {
     formData.append("user_id", DEV_USER_ID);
   }
@@ -81,32 +60,31 @@ export async function uploadAssessment(
   const response = await api.assessment.post<SpeechAssessment>(
     "/api/v1/assessments/upload",
     formData,
-    {
-      timeout: 60000,
-    },
+    { timeout: 60_000 },
   );
 
   return response.data;
 }
 
-// Mengambil status assessment untuk polling.
+// Mengambil status assessment selama worker memproses audio.
 export async function getAssessment(
   assessmentID: string,
+  signal?: AbortSignal,
 ): Promise<SpeechAssessment> {
   const response = await api.assessment.get<SpeechAssessment>(
     `/api/v1/assessments/${encodeURIComponent(assessmentID)}`,
     {
-      params:
-        !getAccessToken() && DEV_USER_ID
-          ? { user_id: DEV_USER_ID }
-          : undefined,
+      params: !getAccessToken() && DEV_USER_ID
+        ? { user_id: DEV_USER_ID }
+        : undefined,
+      signal,
     },
   );
 
   return response.data;
 }
 
-// Menandai sesi selesai setelah penilaian mencapai status akhir.
+// Menutup sesi setelah hasil assessment selesai.
 export async function completePracticeSession(
   sessionID: string,
 ): Promise<PracticeSession> {
@@ -117,50 +95,45 @@ export async function completePracticeSession(
   return response.data;
 }
 
+// Mengubah error API menjadi pesan yang dapat dipahami pengguna.
 export function getPracticeErrorMessage(error: unknown): string {
-  if (axios.isAxiosError(error)) {
+  if (axios.isAxiosError<APIErrorResponse>(error)) {
     const status = error.response?.status;
-    const responseError = error.response?.data?.error;
+    const serverError = error.response?.data?.error;
 
-    const serverMessage =
-      typeof responseError === "string"
-        ? responseError
-        : responseError?.message;
+    const serverMessage = typeof serverError === "string"
+      ? serverError
+      : serverError?.message;
 
     if (status === 401) {
-      return "Sesi login diperlukan. Pastikan Cognito sudah terhubung.";
+      return "Identitas pengguna tidak dikenali. Periksa konfigurasi autentikasi.";
     }
 
     if (status === 404) {
-      return serverMessage || "Sesi atau materi tidak ditemukan.";
+      return serverMessage || "Sesi atau materi latihan tidak ditemukan.";
     }
 
     if (status === 413) {
-      return "Ukuran rekaman terlalu besar. Batas maksimal adalah 10 MB.";
+      return "Ukuran audio melewati batas 10 MB.";
     }
 
     if (status === 415) {
-      return "Format audio tidak didukung oleh server.";
+      return "Format audio belum didukung oleh server.";
     }
 
     if (status === 409) {
-      return "Sesi latihan tidak lagi dapat diproses.";
+      return "Sesi latihan tidak dapat diproses kembali.";
     }
 
-    if (serverMessage) {
-      return serverMessage;
-    }
+    if (serverMessage) return serverMessage;
 
     if (!error.response) {
-      return "Tidak dapat menghubungi backend. Pastikan service berjalan.";
+      return "Backend tidak dapat dihubungi. Pastikan service berjalan.";
     }
 
     return `Server memberikan respons HTTP ${status}.`;
   }
 
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return "Terjadi kesalahan yang tidak diketahui.";
+  if (error instanceof Error) return error.message;
+  return "Terjadi kesalahan saat mengirim rekaman.";
 }

@@ -1,5 +1,3 @@
-import type { Exercise } from "../exercises/exercise.types";
-
 export interface PracticeSession {
   id: string;
   user_id?: string | null;
@@ -42,16 +40,4 @@ export interface SpeechAssessment {
   processed_at?: string | null;
   created_at: string;
   updated_at: string;
-}
-
-export interface ExerciseDetailResponse {
-  data: Exercise;
-}
-
-export interface ExerciseListResponse {
-  data: Exercise[];
-  meta: {
-    page: number;
-    page_size: number;
-  };
 }
