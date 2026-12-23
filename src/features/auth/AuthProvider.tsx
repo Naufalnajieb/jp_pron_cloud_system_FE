@@ -87,7 +87,6 @@ export function AuthProvider({ children }: PropsWithChildren) {
           ) {
             const updatedProfile = await updateMyProfile({
               display_name: cognitoName,
-              jlpt_level: profile.jlpt_level,
               daily_goal_minutes: profile.daily_goal_minutes,
             });
 

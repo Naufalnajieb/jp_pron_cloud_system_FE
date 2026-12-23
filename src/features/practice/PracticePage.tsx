@@ -53,14 +53,6 @@ function formatDuration(seconds: number): string {
   return `${minutes}:${remaining}`;
 }
 
-function formatTopic(topic?: string): string {
-  if (!topic) return "Umum";
-
-  return topic
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (character) => character.toUpperCase());
-}
-
 function getWordSignals(feedback?: PronunciationFeedback | null) {
   const engineResponse = feedback?.engine_response;
   const words = Array.isArray(engineResponse?.words)
@@ -100,7 +92,6 @@ function getAudioWarnings(value: unknown): string[] {
 export default function PracticePage() {
   const queryClient = useQueryClient();
 
-  const [level, setLevel] = useState("");
   const [exerciseID, setExerciseID] = useState("");
 
   const [sessionID, setSessionID] = useState<string | null>(null);
@@ -124,13 +115,12 @@ export default function PracticePage() {
 
   // Memuat daftar materi untuk pilihan kalimat di sesi Practice.
   const exercisesQuery = useQuery({
-    queryKey: ["learning", "practice-options", level],
+    queryKey: ["learning", "practice-options"],
     queryFn: ({ signal }) =>
       getExercises(
         {
           page: 1,
           pageSize: 50,
-          level: level || undefined,
         },
         signal,
       ),
@@ -147,9 +137,8 @@ export default function PracticePage() {
 
   // Menyediakan kalimat acak ketika pengguna belum memilih materi secara manual.
   const randomQuery = useQuery({
-    queryKey: ["learning", "practice-random", level],
-    queryFn: ({ signal }) =>
-      getRandomExercise(signal, level || undefined),
+    queryKey: ["learning", "practice-random"],
+    queryFn: ({ signal }) => getRandomExercise(signal),
     enabled: !exerciseID,
     staleTime: 0,
     retry: 1,
@@ -423,13 +412,6 @@ export default function PracticePage() {
     setExerciseID(nextID);
   }
 
-  async function changeLevel(nextLevel: string) {
-    await clearAttempt();
-
-    setLevel(nextLevel);
-    setExerciseID("");
-  }
-
   async function chooseRandomExercise() {
     await clearAttempt();
     setExerciseID("");
@@ -520,29 +502,7 @@ export default function PracticePage() {
           </button>
         </div>
 
-        <div className="practice-filters">
-          <label>
-            <span>LEVEL JLPT</span>
-
-            <select
-              value={level}
-              onChange={(event) => void changeLevel(event.target.value)}
-              disabled={
-                isRecording ||
-                submitMutation.isPending ||
-                isProcessing
-              }
-            >
-              <option value="">Semua level</option>
-
-              {["N5", "N4", "N3", "N2", "N1"].map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-
+        <div className="practice-filters practice-filters-single">
           <label>
             <span>PILIH KALIMAT</span>
 
@@ -566,7 +526,7 @@ export default function PracticePage() {
 
               {(exercisesQuery.data?.data ?? []).map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.jlpt_level} · {item.sentence_ja}
+                  {item.sentence_ja}
                 </option>
               ))}
             </select>
@@ -602,15 +562,6 @@ export default function PracticePage() {
         ) : (
           <article className="practice-session-card">
             <div className="practice-card-topline">
-              <div className="practice-card-tags">
-                <span className="practice-level-tag">
-                  {exercise.jlpt_level || "Japanese"}
-                </span>
-                <span className="practice-topic-tag">
-                  {formatTopic(exercise.topic)}
-                </span>
-              </div>
-
               <span className="practice-step-label">
                 READ · SPEAK · REVIEW
               </span>

@@ -41,7 +41,6 @@ import type { ScoreHistoryItem } from "./progress.types";
 import "./ProgressPage.css";
 
 const HISTORY_PAGE_SIZE = 10;
-const JLPT_ORDER = ["N5", "N4", "N3", "N2", "N1"];
 
 function formatScore(value?: number | null): string {
   return typeof value === "number" && Number.isFinite(value)
@@ -78,14 +77,6 @@ function formatDate(
   ).format(date);
 }
 
-function formatTopic(topic?: string): string {
-  if (!topic) return "Topik belum tersedia";
-
-  return topic
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (character) => character.toUpperCase());
-}
-
 interface HistoryCardProps {
   item: ScoreHistoryItem;
   exercise?: Exercise;
@@ -113,15 +104,6 @@ function HistoryCard({
       }}
     >
       <div className="progress-history-main">
-        <div className="progress-history-tags">
-          <span className="progress-history-level">
-            {exercise?.jlpt_level || "JLPT —"}
-          </span>
-
-          <span className="progress-history-topic">
-            {formatTopic(exercise?.topic)}
-          </span>
-        </div>
 
         <h3 lang="ja">
           {exercise?.sentence_ja ||
@@ -197,7 +179,7 @@ export default function ProgressPage() {
     [historyItems],
   );
 
-  // Mengambil informasi kalimat dan JLPT melalui Learning Service.
+  // Mengambil informasi kalimat dari Learning Service.
   const exerciseQueries = useQueries({
     queries: exerciseIDs.map((exerciseID) => ({
       queryKey: ["learning", "exercise", exerciseID],
@@ -246,44 +228,6 @@ export default function ProgressPage() {
         ),
       }));
   }, [historyItems]);
-
-  // Distribusi level hanya dihitung dari riwayat yang sedang dimuat.
-  const levelBreakdown = useMemo(() => {
-    const grouped = new Map<
-      string,
-      { total: number; count: number }
-    >();
-
-    historyItems.forEach((item) => {
-      const level =
-        exerciseByID.get(item.exercise_id)?.jlpt_level;
-
-      if (!level) return;
-
-      const current = grouped.get(level) || {
-        total: 0,
-        count: 0,
-      };
-
-      current.total += item.pronunciation_score;
-      current.count += 1;
-
-      grouped.set(level, current);
-    });
-
-    return [...grouped.entries()]
-      .map(([level, value]) => ({
-        level,
-        count: value.count,
-        average: value.total / value.count,
-      }))
-      .sort((first, second) => {
-        return (
-          JLPT_ORDER.indexOf(first.level) -
-          JLPT_ORDER.indexOf(second.level)
-        );
-      });
-  }, [exerciseByID, historyItems]);
 
   const stats = [
     {
@@ -350,7 +294,7 @@ export default function ProgressPage() {
             selangkah demi selangkah.
           </>
         }
-        description="Pantau hasil latihan, lihat pola skor, dan temukan level yang masih perlu kamu latih."
+        description="Pantau hasil latihan, lihat perkembangan skor, dan temukan aspek pelafalan yang perlu ditingkatkan."
         visual={
           <motion.div
             className="section-hero-symbol"
@@ -533,60 +477,6 @@ export default function ProgressPage() {
               </ResponsiveContainer>
             </div>
           )}
-        </article>
-
-        <article className="progress-panel">
-          <div className="progress-panel-heading">
-            <div>
-              <h2>Per level JLPT</h2>
-              <p>Rata-rata dari riwayat yang dimuat</p>
-            </div>
-
-            <ChartNoAxesCombined size={18} color="#8275f5" />
-          </div>
-
-          {levelBreakdown.length === 0 ? (
-            <div className="progress-level-empty">
-              Level akan muncul setelah data materi dapat
-              dicocokkan dengan riwayat latihan.
-            </div>
-          ) : (
-            <div className="progress-level-list">
-              {levelBreakdown.map((item) => {
-                const average = Math.max(
-                  0,
-                  Math.min(100, item.average),
-                );
-
-                return (
-                  <div
-                    className="progress-level-row"
-                    key={item.level}
-                  >
-                    <div className="progress-level-row-heading">
-                      <strong>{item.level}</strong>
-
-                      <span>
-                        {Math.round(average)}
-                        <small> · {item.count} sesi</small>
-                      </span>
-                    </div>
-
-                    <div className="progress-level-track">
-                      <span
-                        style={{ width: `${average}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          <p className="progress-level-note">
-            Klasifikasi menggunakan level dari Learning Service.
-            Level yang tidak tersedia tidak ditebak dari skor.
-          </p>
         </article>
       </section>
 

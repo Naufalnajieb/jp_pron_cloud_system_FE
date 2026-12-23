@@ -14,8 +14,6 @@ export interface Exercise {
   reading_kana: string;
   romaji: string;
   translation: string;
-  jlpt_level: string;
-  topic: string;
   reference_audio_key?: string;
   source?: ContentSource;
   translation_source?: ContentSource;
@@ -27,8 +25,7 @@ export interface Exercise {
 export interface ExerciseQuery {
   page: number;
   pageSize: number;
-  level?: string;
-  topic?: string;
+  search?: string;
 }
 
 export interface ExerciseListResponse {
@@ -36,6 +33,8 @@ export interface ExerciseListResponse {
   meta: {
     page: number;
     page_size: number;
+    total: number;
+    total_pages: number;
   };
 }
 

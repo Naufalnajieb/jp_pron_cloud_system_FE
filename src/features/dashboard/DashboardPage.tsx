@@ -425,11 +425,6 @@ export default function DashboardPage() {
           ) : (
             <>
               <div className="dashboard-focus-card">
-                <div className="dashboard-focus-meta">
-                  <span>{focus.jlpt_level || "Japanese"}</span>
-                  <span>{focus.topic || "General"}</span>
-                </div>
-
                 <p className="dashboard-focus-japanese">
                   {focus.sentence_ja}
                 </p>
