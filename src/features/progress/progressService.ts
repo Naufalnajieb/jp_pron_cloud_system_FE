@@ -17,14 +17,16 @@ interface APIErrorResponse {
   };
 }
 
-// Menggunakan subject Cognito saat login atau ID tetap khusus development.
+// ID development harus diprioritaskan ketika disediakan.
+// Backend lokal dengan AUTH_ENABLED=false tidak mengubah path "me"
+// menjadi subject Cognito, walaupun frontend masih menyimpan access token.
 function getProgressUserPath(): string {
-  if (getAccessToken()) {
-    return "me";
-  }
-
   if (DEV_USER_ID) {
     return encodeURIComponent(DEV_USER_ID);
+  }
+
+  if (getAccessToken()) {
+    return "me";
   }
 
   throw new Error(

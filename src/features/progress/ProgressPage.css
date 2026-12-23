@@ -155,75 +155,6 @@
   line-height: 1.65;
 }
 
-.progress-level-list {
-  display: grid;
-  gap: 17px;
-  padding: 4px 0;
-}
-
-.progress-level-row {
-  display: grid;
-  gap: 8px;
-}
-
-.progress-level-row-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.progress-level-row-heading strong {
-  color: var(--koto-text);
-  font-size: 11px;
-  font-weight: 900;
-}
-
-.progress-level-row-heading > span {
-  color: var(--koto-text-soft);
-  font-size: 10px;
-  font-weight: 850;
-  font-variant-numeric: tabular-nums;
-}
-
-.progress-level-row-heading small {
-  color: var(--koto-muted);
-  font-size: 8px;
-  font-weight: 650;
-}
-
-.progress-level-track {
-  height: 7px;
-  border-radius: 99px;
-  background: var(--koto-border);
-  overflow: hidden;
-}
-
-.progress-level-track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #a8dcc5, #8275f5);
-  transition: width 260ms ease;
-}
-
-.progress-level-empty {
-  display: grid;
-  min-height: 190px;
-  place-content: center;
-  color: var(--koto-muted);
-  font-size: 10px;
-  line-height: 1.7;
-  text-align: center;
-}
-
-.progress-level-note {
-  margin: 19px 0 0;
-  color: var(--koto-muted);
-  font-size: 8px;
-  line-height: 1.6;
-}
-
 .progress-history-section {
   display: grid;
   gap: 13px;
@@ -280,25 +211,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-}
-
-.progress-history-level,
-.progress-history-topic {
-  display: inline-flex;
-  min-height: 22px;
-  align-items: center;
-  padding: 0 8px;
-  border-radius: 7px;
-  color: #6558d9;
-  background: #f0efff;
-  font-size: 8px;
-  font-weight: 900;
-}
-
-.progress-history-topic {
-  color: var(--koto-muted);
-  background: var(--koto-page-bg);
-  font-weight: 750;
 }
 
 .progress-history-main h3 {
@@ -483,8 +395,7 @@
 }
 
 .app-shell[data-theme="dark"] .progress-stat-icon.violet,
-.app-shell[data-theme="dark"] .progress-history-count,
-.app-shell[data-theme="dark"] .progress-history-level {
+.app-shell[data-theme="dark"] .progress-history-count {
   color: #c0b9ff;
   background: rgba(130, 117, 245, 0.17);
 }

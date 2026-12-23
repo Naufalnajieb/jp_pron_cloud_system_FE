@@ -830,8 +830,8 @@ export default function PracticePage() {
                 </span>
                 <h3>Skor keseluruhan</h3>
                 <p>
-                  {assessment.feedback?.score_interpretation ||
-                    "Skor merupakan estimasi penerimaan pelafalan oleh engine, bukan persentase fonem yang pasti benar."}
+                  Skor utama mengikuti nilai prob yang dikirim Pronunciada.
+                  Skor dimensi di bawah merupakan metrik terpisah dan tidak dirata-ratakan.
                 </p>
               </div>
             </div>

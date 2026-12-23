@@ -115,31 +115,6 @@
   border-bottom: 1px solid var(--koto-border);
 }
 
-.practice-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.practice-level-tag,
-.practice-topic-tag {
-  display: inline-flex;
-  min-height: 25px;
-  align-items: center;
-  padding: 0 9px;
-  border-radius: 8px;
-  color: #6558d9;
-  background: #f0efff;
-  font-size: 9px;
-  font-weight: 900;
-}
-
-.practice-topic-tag {
-  color: var(--koto-text-soft);
-  background: var(--koto-page-bg);
-  font-weight: 750;
-}
-
 .practice-step-label {
   color: var(--koto-muted);
   font-size: 8px;
@@ -853,7 +828,6 @@
   }
 }
 
-.app-shell[data-theme="dark"] .practice-level-tag,
 .app-shell[data-theme="dark"] .practice-reference-button {
   color: #c0b9ff;
   background: rgba(130, 117, 245, 0.17);

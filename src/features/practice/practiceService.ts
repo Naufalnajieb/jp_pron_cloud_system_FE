@@ -23,14 +23,14 @@ export async function createPracticeSession(
     exercise_id: exerciseID,
   };
 
-  if (!getAccessToken()) {
-    if (!DEV_USER_ID) {
-      throw new Error(
-        "VITE_DEV_USER_ID perlu diisi sebelum mencoba speaking tanpa login.",
-      );
-    }
-
+  if (DEV_USER_ID) {
+    // Fallback untuk backend lokal ketika AUTH_ENABLED=false.
+    // Jika Cognito aktif, backend tetap mengutamakan principal dari token.
     body.user_id = DEV_USER_ID;
+  } else if (!getAccessToken()) {
+    throw new Error(
+      "VITE_DEV_USER_ID perlu diisi sebelum mencoba speaking tanpa autentikasi.",
+    );
   }
 
   const response = await api.practice.post<PracticeSession>(
@@ -53,7 +53,8 @@ export async function uploadAssessment(
   formData.append("exercise_id", exerciseID);
   formData.append("audio", audioFile, audioFile.name);
 
-  if (!getAccessToken() && DEV_USER_ID) {
+  if (DEV_USER_ID) {
+    // Selalu kirim fallback lokal; Cognito principal tetap diprioritaskan backend.
     formData.append("user_id", DEV_USER_ID);
   }
 
@@ -74,9 +75,7 @@ export async function getAssessment(
   const response = await api.assessment.get<SpeechAssessment>(
     `/api/v1/assessments/${encodeURIComponent(assessmentID)}`,
     {
-      params: !getAccessToken() && DEV_USER_ID
-        ? { user_id: DEV_USER_ID }
-        : undefined,
+      params: DEV_USER_ID ? { user_id: DEV_USER_ID } : undefined,
       signal,
     },
   );
